@@ -5,6 +5,38 @@ Members of the United States Congress (1789-Present), congressional committees (
 
 [![Build Status](https://circleci.com/gh/unitedstates/congress-legislators.svg?style=shield)](https://circleci.com/gh/unitedstates/congress-legislators)
 
+Quick demo and module usage
+----------------------------
+
+This repository now includes a tiny, browser-ready demo for exploring current legislators using a lightweight JavaScript module.
+
+Run a static server from the repository root (any simple file server works):
+
+```
+# from the repo root
+python -m http.server
+# or
+npx serve .
+```
+
+If you see a `404` for `/demo/legislators-demo.html`, double-check that your server is running from the repository root (or pass `--directory .` to `python -m http.server`) and that your local checkout includes the `demo/` folder.
+
+Then open the demo page in your browser:
+
+```
+http://localhost:8000/demo/legislators-demo.html
+```
+
+The underlying module can be used directly in other projects:
+
+```
+import { loadLegislators, searchByName } from "./src/legislators.js";
+
+const all = await loadLegislators();
+const matches = searchByName(all, "Smith");
+console.log(matches.slice(0, 3));
+```
+
 Overview
 --------
 
