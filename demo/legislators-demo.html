@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Legislators Demo</title>
+  <style>
+    body { font-family: sans-serif; margin: 1rem; }
+    label { display: block; margin: 0.5rem 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem; text-align: left; }
+    #status { margin-top: 0.5rem; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Legislators Demo</h1>
+
+  <label>
+    Search by name:
+    <input id="search-input" type="text" placeholder="e.g. Smith" />
+  </label>
+
+  <label>
+    State:
+    <select id="state-select">
+      <option value="">All</option>
+    </select>
+  </label>
+
+  <label>
+    Chamber:
+    <select id="chamber-select">
+      <option value="">All</option>
+      <option value="house">House</option>
+      <option value="senate">Senate</option>
+    </select>
+  </label>
+
+  <div id="status">Loading...</div>
+  <div id="results"></div>
+
+  <!-- js-yaml from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+
+  <!-- Demo logic -->
+  <script type="module" src="./legislators-demo.js"></script>
+</body>
+</html>
